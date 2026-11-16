@@ -27,3 +27,11 @@ ng g service services/worker --type=service --skip-tests crear aplicacion
 ng s -o para levantarlo
 
 
+
+ng g c components/serieForm --skip-tests
+
+ng g c components/serieCard --skip-tests
+
+ng g i interfaces/Iserie --type=interface
+
+
