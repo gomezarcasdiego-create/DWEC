@@ -56,44 +56,44 @@
             "scripts": [
               "node_modules/bootstrap/dist/js/bootstrap.min.js"
             ]
-        },
-        "configurations": {
-          "production": {
-            "budgets": [
-              {
-                "type": "initial",
-                "maximumWarning": "500kB",
-                "maximumError": "1MB"
-              },
-              {
-                "type": "anyComponentStyle",
-                "maximumWarning": "4kB",
-                "maximumError": "8kB"
-              }
-            ],
-            "outputHashing": "all"
           },
-          "development": {
-            "optimization": false,
-            "extractLicenses": false,
-            "sourceMap": true
-          }
-        },
-        "defaultConfiguration": "production"
-      },
-      "serve": {
-        "builder": "@angular/build:dev-server",
-        "configurations": {
-          "production": {
-            "buildTarget": "EjercicioRutas:build:production"
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
           },
-          "development": {
-            "buildTarget": "EjercicioRutas:build:development"
-          }
+          "defaultConfiguration": "production"
         },
-        "defaultConfiguration": "development"
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "EjercicioRutas:build:production"
+            },
+            "development": {
+              "buildTarget": "EjercicioRutas:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
       }
     }
   }
-}
 }
