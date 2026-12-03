@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   imports: [],
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './user.css',
   templateUrl: './user.html',
 })
-export class User {}
+export class User {
+  private route = inject(ActivatedRoute);
+
+  id = this.route.snapshot.paramMap.get('id');
+}
