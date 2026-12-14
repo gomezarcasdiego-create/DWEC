@@ -13,7 +13,7 @@ export class UserForm {
 
   title = input('Nuevo usuario');
   buttonText = input('Guardar');
-  user = input<IUser | null>(null);
+  user = input<IUser | null>(null); 
   saved = output<Partial<IUser>>();
 
   form = this.fb.nonNullable.group({
@@ -36,6 +36,7 @@ export class UserForm {
       }
     });
   }
+
 
   onSubmit() {
     if (this.form.invalid) {

@@ -1,65 +1,46 @@
 <h2 class="mb-4">{{ title() }}</h2>
 
 <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-  <div class="mb-3">
-    <label class="form-label">Nombre Usuario</label>
-    <input
-      type="text"
-      class="form-control"
-      formControlName="first_name"
-      placeholder="Introduzca nombre de usuario"
-      [class.is-invalid]="form.controls.first_name.invalid && form.controls.first_name.touched"
-    />
-    <div class="invalid-feedback">El nombre es obligatorio</div>
-  </div>
-
-  <div class="mb-3">
-    <label class="form-label">Apellido Usuario</label>
-    <input
-      type="text"
-      class="form-control"
-      formControlName="last_name"
-      placeholder="Introduzca apellido de usuario"
-      [class.is-invalid]="form.controls.last_name.invalid && form.controls.last_name.touched"
-    />
-    <div class="invalid-feedback">El apellido es obligatorio</div>
-  </div>
-
-  <div class="mb-3">
-    <label class="form-label">Email Usuario</label>
-    <input
-      type="email"
-      class="form-control"
-      formControlName="email"
-      placeholder="Introduzca email de usuario"
-      [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched"
-    />
-    <div class="invalid-feedback">
-      @if (form.controls.email.hasError('required')) {
-        El email es obligatorio
-      } @else {
-        Introduce un email válido
-      }
+    <div class="mb-3">
+        <label class="form-label">Nombre Usuario</label>
+        <input type="text" class="form-control" formControlName="first_name" placeholder="Introduzca nombre de usuario"
+            [class.is-invalid]="form.controls.first_name.invalid && form.controls.first_name.touched" />
+        <div class="invalid-feedback">El nombre es obligatorio</div>
     </div>
-  </div>
 
-  <div class="mb-3">
-    <label class="form-label">Imagen Usuario</label>
-    <input
-      type="text"
-      class="form-control"
-      formControlName="image"
-      placeholder="Introduzca url de foto usuario"
-      [class.is-invalid]="form.controls.image.invalid && form.controls.image.touched"
-    />
-    <div class="invalid-feedback">
-      @if (form.controls.image.hasError('required')) {
-        La imagen es obligatoria
-      } @else {
-        Introduce una URL válida (empieza por http:// o https://)
-      }
+    <div class="mb-3">
+        <label class="form-label">Apellido Usuario</label>
+        <input type="text" class="form-control" formControlName="last_name" placeholder="Introduzca apellido de usuario"
+            [class.is-invalid]="form.controls.last_name.invalid && form.controls.last_name.touched" />
+        <div class="invalid-feedback">El apellido es obligatorio</div>
     </div>
-  </div>
 
-  <button type="submit" class="btn btn-outline-primary">{{ buttonText() }}</button>
+    <div class="mb-3">
+        <label class="form-label">Email Usuario</label>
+        <input type="email" class="form-control" formControlName="email" placeholder="Introduzca email de usuario"
+            [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched" />
+        <div class="invalid-feedback">
+            @if (form.controls.email.hasError('required')) {
+            El email es obligatorio
+            } @else {
+            Introduce un email válido
+            }
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Imagen Usuario</label>
+        <input type="text" class="form-control" formControlName="image" placeholder="Introduzca url de foto usuario"
+            [class.is-invalid]="form.controls.image.invalid && form.controls.image.touched" />
+        <div class="invalid-feedback">
+        
+            @if (form.controls.image.hasError('required')) {
+            La imagen es obligatoria
+            } @else {
+            Introduce una URL válida (empieza por http:// o https://)
+            }
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-outline-primary">{{ buttonText() }}</button>
 </form>
