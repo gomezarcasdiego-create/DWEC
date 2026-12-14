@@ -1,1 +1,7 @@
-<p>newuser works!</p>
+@if (message()) {
+  <div class="alert" [class.alert-success]="success()" [class.alert-danger]="!success()">
+    {{ message() }}
+  </div>
+}
+
+<app-user-form title="Nuevo usuario" buttonText="Guardar" (saved)="createUser($event)"></app-user-form>

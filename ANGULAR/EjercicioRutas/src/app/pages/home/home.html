@@ -1,1 +1,23 @@
-<p>home works!</p>
+<h2 class="mb-4">Usuarios</h2>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+  @for (user of users(); track user._id) {
+    <div class="col">
+      <app-user-card [user]="user" (remove)="deleteUser($event)"></app-user-card>
+    </div>
+  }
+</div>
+
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    @for (p of pages(); track p) {
+      <li class="page-item" [class.active]="p === page()">
+        <button class="page-link" (click)="loadUsers(p)">{{ p }}</button>
+      </li>
+    }
+  </ul>
+</nav>

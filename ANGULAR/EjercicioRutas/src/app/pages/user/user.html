@@ -1,1 +1,24 @@
-<p>El id del usuario es: {{ id }}</p>
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (user(); as u) {
+  <div class="row align-items-center">
+    <div class="col-md-5 text-center">
+      <img [src]="u.image" [alt]="u.first_name" class="avatar rounded-circle" />
+    </div>
+
+    <div class="col-md-7 border-start ps-4">
+      <h2>{{ u.first_name }}</h2>
+      <h3>{{ u.last_name }}</h3>
+      <p class="mb-1"><strong>Nombre Usuario:</strong> {{ u.username }}</p>
+      <p><strong>Email:</strong> {{ u.email }}</p>
+
+      <div class="btn-group mt-3">
+        <button class="btn btn-outline-danger" (click)="deleteUser()">Eliminar</button>
+        <a class="btn btn-outline-secondary" [routerLink]="['/updateuser', u._id]">Actualizar</a>
+        <a class="btn btn-outline-primary" routerLink="/home">Volver a listado</a>
+      </div>
+    </div>
+  </div>
+}

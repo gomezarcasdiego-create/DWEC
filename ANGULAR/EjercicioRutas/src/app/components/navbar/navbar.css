@@ -1,4 +1,4 @@
-.nav-link.active {
-  color: #131fc4;
-} 
+.navbar-nav .nav-link.active {
+  color: #b02a4a;
+}
 /*para darle color a la ruta activa, en este caso azul*/
