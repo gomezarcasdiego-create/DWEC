@@ -1,1 +1,12 @@
-<p>updateuser works!</p>
+@if (message()) {
+  <div class="alert" [class.alert-success]="success()" [class.alert-danger]="!success()">
+    {{ message() }}
+  </div>
+}
+
+<app-user-form
+  title="Actualizar usuario"
+  buttonText="Actualizar"
+  [user]="user()"
+  (saved)="updateUser($event)"
+></app-user-form>
