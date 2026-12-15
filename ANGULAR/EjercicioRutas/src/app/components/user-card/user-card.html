@@ -3,7 +3,7 @@
   <div class="card-body">
     <h5 class="card-title">{{ user().first_name }} {{ user().last_name }}</h5>
     <div class="d-flex justify-content-center gap-2">
-      <a class="btn btn-outline-primary btn-sm" [routerLink]="['/user', user()._id]">Ver detalle</a>
+      <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/user', user()._id]">Ver detalle</a>
       <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/updateuser', user()._id]">Actualizar</a>
       <button class="btn btn-outline-danger btn-sm" (click)="remove.emit(user())">Borrar</button>
     </div>
