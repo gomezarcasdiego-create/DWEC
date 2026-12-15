@@ -19,14 +19,17 @@ export class UserService {
     }
 
     create(user: Partial<IUser>): Observable<IUser> {
+        console.log('create llamado con', user);
         return this.http.post<IUser>(this.url, user);
     }
 
     update(_id: string, user: Partial<IUser>): Observable<IUser> {
+        console.log('update llamado con', _id, user);
         return this.http.put<IUser>(`${this.url}/${_id}`, user);
     }
 
     delete(_id: string): Observable<IUser> {
+        console.log('delete llamado con', _id);
         return this.http.delete<IUser>(`${this.url}/${_id}`);
     }
 }
